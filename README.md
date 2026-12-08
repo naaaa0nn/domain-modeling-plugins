@@ -24,11 +24,11 @@ docs/domain/library-lending.md を元に、ドメインモデル資料を作っ�
 
 ## 進め方
 
-BDDから実装へ移るときに設計判断が分かれる点を`grill`で確かめ、`write-doc`の`domain-model`型のtemplateと書くときの規範を読んで、図を使った叩き台を保存する。保存した資料に`verify.py`を一回かけ、クラス図の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断の要は[割り当ての判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
+BDDから実装へ移るときに設計判断が分かれる点を`grill`で確かめ、自分の持つドメインモデルのtemplateを`write-doc`へ追加で従う資料として渡し、図を使った叩き台を保存する。文章は`write-doc`の書くときの規範に、図は図解ガイドに従う。保存した資料に`verify.py`を一回かけ、クラス図の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断の要は[割り当ての判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
 
 ## インストール
 
-インストールするのは`domain-modeling@domain-modeling`です。問いを確かめる`grill@grill`と、templateと書くときの規範を読む`write-doc@write-doc`も必要です。下のコマンドには、それらも含めています。業務知識の資料を作る`bdd-discovery-and-formulation@bdd-discovery-and-formulation`は実行時の依存ではないので含めていません。
+インストールするのは`domain-modeling@domain-modeling`です。問いを確かめる`grill@grill`と、書くときの規範と図解ガイドに従って資料と図を保存する`write-doc@write-doc`も必要です。下のコマンドには、それらも含めています。業務知識の資料を作る`bdd-discovery-and-formulation@bdd-discovery-and-formulation`は実行時の依存ではないので含めていません。
 
 ### Codex
 
@@ -80,7 +80,7 @@ claude plugin update domain-modeling@domain-modeling --scope "$CLAUDE_PLUGIN_SCO
 
 ## 公開インストール単位と内包する機能
 
-利用者がインストールするのは`domain-modeling@domain-modeling`だけである。packageは`plugins/domain-modeling/`にあり、公開入口`skills/model-domain/`が`SKILL.md`、`references/modeling.md`（割り当ての判断）、`scripts/`（`source.py`が業務知識資料のBDD見出しを読み、`verify.py`がクラス図の構造とBDD参照の実在を検査する）を持つ。設計候補や業務知識にない要素を通すため、検査結果は設計の妥当性を保証しない。設定ファイルは持たず、保存先は入力で受け取る。
+利用者がインストールするのは`domain-modeling@domain-modeling`だけである。packageは`plugins/domain-modeling/`にあり、公開入口`skills/model-domain/`が`SKILL.md`、`references/modeling.md`（割り当ての判断）、`assets/templates/domain-model.md`（資料の形と、検査が読む目印）、`assets/examples/domain-model.example.md`（判断の違いを見せる見本と、そのUMLクラス図）、`scripts/`（`source.py`が業務知識資料のBDD見出しを読み、`verify.py`がクラス図の構造とBDD参照の実在を検査する）を持つ。設計候補や業務知識にない要素を通すため、検査結果は設計の妥当性を保証しない。設定ファイルは持たず、保存先は入力で受け取る。
 
 ## 検証
 
