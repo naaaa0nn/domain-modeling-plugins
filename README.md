@@ -24,21 +24,17 @@ docs/domain/library-lending.md を元に、ドメインモデル資料を作っ�
 
 ## 進め方
 
-BDDから実装へ移るときに設計判断が分かれる点を`grill`で確かめ、自分の持つドメインモデルのtemplateを`write-doc`へ追加で従う資料として渡し、図を使った叩き台を保存する。文章は`write-doc`の書くときの規範に、図は図解ガイドに従う。保存した資料に`verify.py`を一回かけ、クラス図の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断の要は[割り当ての判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
+業務知識の守る結果ごとに、どの時点でも成り立つか、後で揃えばよいかを分け、一回で守る境界を導く。自分の持つドメインモデルのtemplateに従って、図を使った叩き台を保存する。作業の途中で利用者に問わず、境界や責務を変える分からないことと、業務領域の区切りとのずれは、例、選択肢、推奨を添えた未決として返す。保存した資料に`verify.py`を一回かけ、クラス図の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断の要は[割り当ての判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
 
 ## インストール
 
-インストールするのは`domain-modeling@domain-modeling`です。問いを確かめる`grill@grill`と、書くときの規範と図解ガイドに従って資料と図を保存する`write-doc@write-doc`も必要です。下のコマンドには、それらも含めています。業務知識の資料を作る`bdd-discovery-and-formulation@bdd-discovery-and-formulation`は実行時の依存ではないので含めていません。
+インストールするのは`domain-modeling@domain-modeling`だけです。ほかの plugin を実行時に必要としません。
 
 ### Codex
 
 利用するCodexと同じ設定環境で実行してください。
 
 ```bash
-codex plugin marketplace add nakamori-naoya/grill-plugins
-codex plugin add grill@grill
-codex plugin marketplace add nakamori-naoya/write-doc-plugins
-codex plugin add write-doc@write-doc
 codex plugin marketplace add nakamori-naoya/domain-modeling-plugins
 codex plugin add domain-modeling@domain-modeling
 codex plugin list
@@ -52,10 +48,6 @@ codex plugin list
 
 ```bash
 CLAUDE_PLUGIN_SCOPE=user
-claude plugin marketplace add nakamori-naoya/grill-plugins --scope "$CLAUDE_PLUGIN_SCOPE"
-claude plugin install grill@grill --scope "$CLAUDE_PLUGIN_SCOPE"
-claude plugin marketplace add nakamori-naoya/write-doc-plugins --scope "$CLAUDE_PLUGIN_SCOPE"
-claude plugin install write-doc@write-doc --scope "$CLAUDE_PLUGIN_SCOPE"
 claude plugin marketplace add nakamori-naoya/domain-modeling-plugins --scope "$CLAUDE_PLUGIN_SCOPE"
 claude plugin install domain-modeling@domain-modeling --scope "$CLAUDE_PLUGIN_SCOPE"
 claude plugin list
