@@ -15,16 +15,16 @@
 ## 利用例
 
 ```text
-docs/domain/library-lending.md を元に、ドメインモデル資料を作って。
+/path/to/docs/domain/library-lending.md を元に、ドメインモデル資料を /path/to/docs/domain-model/library-lending-model.md に保存して。
 ```
 
 ```text
-業務知識の資料が更新されたので、docs/domain-model/library-lending-model.md を同じパスで更新して。
+業務知識の資料 /path/to/docs/domain/library-lending.md が更新されたので、/path/to/docs/domain-model/library-lending-model.md を同じパスで更新して。
 ```
 
 ## 進め方
 
-業務知識の守る結果ごとに、どの時点でも成り立つか、後で揃えばよいかを分け、一回で守る境界を導く。自分の持つドメインモデルのtemplateに従って、図を使った叩き台を保存する。作業の途中で利用者に問わず、境界や責務を変える分からないことと、業務領域の区切りとのずれは、例、選択肢、推奨を添えた未決として返す。保存した資料に`verify.py`を一回かけ、クラス図の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断の要は[割り当ての判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
+業務知識の資料から一回で守る境界と判断の持ち主を導き、自分の持つtemplateに従って図を使った叩き台を保存する。作業の途中で利用者に問わず、決まらないことは未決として返す。保存した資料に`verify.py`を一回かけ、クラス図の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断は[割り当ての判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
 
 ## インストール
 
