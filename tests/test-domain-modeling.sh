@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# 基準資料: write-doc の domain-model 型 template と verify.py の検査宣言。
+# 基準資料: model-domain の assets/templates/domain-model.md と verify.py の検査宣言。
 # 入力: fixture と、その表・BDD参照を変えた候補本文。
 # 合格述語: 正例が成功し、各反例が対応する診断で失敗する。
 # 失敗時の診断: 期待した診断と実際の標準エラーを表示する。
-# 正例: 仮名、未決の種別、関係のないモデル。
+# 正例: template、見本、fixture、仮名、未決の種別、関係のないモデル。
 # 反例: 表の欠落、不正な行、未宣言要素、未知のBDD、禁止した図の記法。
 # 意味評価として残す範囲: 図と表の一致、設計の妥当性。
 set -uo pipefail
@@ -36,6 +36,10 @@ for fixture in "$ROOT"/tests/fixtures/*; do
     ng "fixture: $(cat "$TMP/err")"
   fi
 done
+
+# template と見本は、検査が読む目印の持ち主と、その使い方の例である。目印の仕様と検査が食い違えばここで落ちる。
+expect_ok "$PB/assets/templates/domain-model.md" "template の目印が検査に通る"
+expect_ok "$PB/assets/examples/domain-model.example.md" "見本が検査に通る"
 
 python3 - "$FIX/domain-model.md" "$TMP" <<'PYTEST'
 from pathlib import Path
