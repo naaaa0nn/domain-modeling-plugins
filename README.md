@@ -15,30 +15,26 @@
 ## 利用例
 
 ```text
-docs/domain/library-lending.md を元に、ドメインモデル資料を作って。
+/path/to/docs/domain/library-lending.md を元に、ドメインモデル資料を /path/to/docs/domain-model/library-lending-model.md に保存して。
 ```
 
 ```text
-業務知識の資料が更新されたので、docs/domain-model/library-lending-model.md を同じパスで更新して。
+業務知識の資料 /path/to/docs/domain/library-lending.md が更新されたので、/path/to/docs/domain-model/library-lending-model.md を同じパスで更新して。
 ```
 
 ## 進め方
 
-BDDから実装へ移るときに設計判断が分かれる点を`grill`で確かめ、自分の持つドメインモデルのtemplateを`write-doc`へ追加で従う資料として渡し、図を使った叩き台を保存する。文章は`write-doc`の書くときの規範に、図は図解ガイドに従う。保存した資料に`verify.py`を一回かけ、クラス図の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断の要は[割り当ての判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
+業務知識の資料から一回で守る境界と判断の持ち主を導き、自分の持つtemplateに従って図を使った叩き台を保存する。作業の途中で利用者に問わず、決まらないことは未決として返す。保存した資料に`verify.py`を一回かけ、クラス図の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断は[割り当ての判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
 
 ## インストール
 
-インストールするのは`domain-modeling@domain-modeling`です。問いを確かめる`grill@grill`と、書くときの規範と図解ガイドに従って資料と図を保存する`write-doc@write-doc`も必要です。下のコマンドには、それらも含めています。業務知識の資料を作る`bdd-discovery-and-formulation@bdd-discovery-and-formulation`は実行時の依存ではないので含めていません。
+インストールするのは`domain-modeling@domain-modeling`だけです。ほかの plugin を実行時に必要としません。
 
 ### Codex
 
 利用するCodexと同じ設定環境で実行してください。
 
 ```bash
-codex plugin marketplace add nakamori-naoya/grill-plugins
-codex plugin add grill@grill
-codex plugin marketplace add nakamori-naoya/write-doc-plugins
-codex plugin add write-doc@write-doc
 codex plugin marketplace add nakamori-naoya/domain-modeling-plugins
 codex plugin add domain-modeling@domain-modeling
 codex plugin list
@@ -52,10 +48,6 @@ codex plugin list
 
 ```bash
 CLAUDE_PLUGIN_SCOPE=user
-claude plugin marketplace add nakamori-naoya/grill-plugins --scope "$CLAUDE_PLUGIN_SCOPE"
-claude plugin install grill@grill --scope "$CLAUDE_PLUGIN_SCOPE"
-claude plugin marketplace add nakamori-naoya/write-doc-plugins --scope "$CLAUDE_PLUGIN_SCOPE"
-claude plugin install write-doc@write-doc --scope "$CLAUDE_PLUGIN_SCOPE"
 claude plugin marketplace add nakamori-naoya/domain-modeling-plugins --scope "$CLAUDE_PLUGIN_SCOPE"
 claude plugin install domain-modeling@domain-modeling --scope "$CLAUDE_PLUGIN_SCOPE"
 claude plugin list
