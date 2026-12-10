@@ -4,7 +4,7 @@
 # 合格述語: 正例が成功し、各反例が対応する診断で失敗する。
 # 失敗時の診断: 期待した診断と実際の標準エラーを表示する。
 # 正例: template、見本、fixture、仮名、未決の種別、関係のないモデル。
-# 反例: 表の欠落、不正な行、未宣言要素、未知のBDD、禁止した図の記法。
+# 反例: 表の欠落、不正な行、ドメインサービスの種別、未宣言要素、未知のBDD、禁止した図の記法。
 # 意味評価として残す範囲: 図と表の一致、設計の妥当性。
 set -uo pipefail
 
@@ -50,6 +50,7 @@ cases = {
     "provisional": text.replace("| Loan | 貸出 |", "| Loan | 貸出候補 |"),
     "no-stereotype": text.replace("| 値オブジェクト・文脈共有 |", "|  |", 1),
     "bad-stereotype": text.replace("| 値オブジェクト・文脈共有 |", "| 文脈共有 |", 1),
+    "domain-service": text.replace("| 値オブジェクト・文脈共有 |", "| ドメインサービス |", 1),
     "no-elements": text.replace("<!-- domain-model:elements -->", ""),
     "no-relations": text.replace("<!-- domain-model:relations -->", ""),
     "bad-relation": text.replace("| Loan | UserNumber |", "| Loan | MissingNumber |", 1),
@@ -85,6 +86,8 @@ expect_ok "$TMP/provisional.md" "設計上の仮名を許す"
 expect_ok "$TMP/no-stereotype.md" "種別の未決を許す"
 expect_ok "$TMP/no-edges.md" "関係のないモデルを許す"
 expect_error "種別が契約に無い: 文脈共有" "$TMP/bad-stereotype.md"
+# ドメインサービスは置かない。横断の判断は usecase か Outbox の後続の手順が持つので、種別に無い。
+expect_error "種別が契約に無い: ドメインサービス" "$TMP/domain-service.md"
 expect_error "表の目印は一つ必要: domain-model:elements" "$TMP/no-elements.md"
 expect_error "表の目印は一つ必要: domain-model:relations" "$TMP/no-relations.md"
 expect_error "関係が未宣言要素を参照している: MissingNumber" "$TMP/bad-relation.md"

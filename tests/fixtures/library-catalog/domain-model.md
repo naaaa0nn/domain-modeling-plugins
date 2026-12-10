@@ -10,7 +10,6 @@
 
 | 識別子 | 名前 | 種別 |
 | --- | --- | --- |
-| LibraryCatalog | 蔵書案内 | ドメインサービス |
 | CatalogCandidate | 案内対象 | 値オブジェクト |
 | BookNumber | 資料番号 | 値オブジェクト・文脈共有 |
 | Subject | 分野 | 値オブジェクト・文脈共有 |
@@ -20,12 +19,12 @@
 
 | 関係元 | 関係先 | 種類 | 関係 |
 | --- | --- | --- | --- |
-| LibraryCatalog | CatalogCandidate | 依存 | 選ぶ |
-| LibraryCatalog | Interest | 依存 | 受け取る |
+| Interest | CatalogCandidate | 依存 | 同じ分野か判定する |
+| Interest | Subject | 参照 | 関心のある分野 |
 | CatalogCandidate | Subject | 参照 | 分野 |
 | CatalogCandidate | BookNumber | 参照 | 資料番号 |
 
-蔵書案内は案内対象と関心分野を受けて資料を探す。
+資料を選ぶ条件は関心分野と案内対象の値だけで判定できるので、関心分野が判定を持つ。案内対象を集めて選び、並べる手順は読み取りの手順が持ち、ドメインサービスは置かない。
 
 ## 選択と順序
 
