@@ -10,7 +10,7 @@
 
 ## 公開入口
 
-公開入口は`model-domain`の1つである。業務知識の資料の絶対pathを渡すと議論用の叩き台を作り、既存資料のpathも渡すと、変更が及ぶ箇所を同じパスで更新する。業務知識にない語や決まりは、仮説として区別し、業務知識への提案または未決として扱う。この入口は業務知識の資料を書き換えない。
+公開入口は`model-domain`の1つである。業務知識を依頼の本文や資料で渡すと議論用の叩き台を作り、既存資料のpathも渡すと、変更が及ぶ箇所を同じパスで更新する。業務知識にない語や決まりは、仮説として区別し、業務知識への提案または未決として扱う。この入口は業務知識の資料を書き換えない。
 
 ## 利用例
 
@@ -24,7 +24,7 @@
 
 ## 進め方
 
-業務知識の資料から一回で守る境界と判断の持ち主を導き、自分の持つtemplateに従って図を使った叩き台を保存する。作業の途中で利用者に問わず、決まらないことは未決として返す。保存した資料に`verify.py`を一回かけ、クラス図の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断は[割り当ての判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
+業務知識の資料から一回で守る境界と判断の持ち主を導き、図や文章で叩き台を作る。作業の途中で利用者に問わず、決まらないことは未決として返す。テンプレートの検査用の表と対応するBDDの資料を使う場合は、`verify.py`で表の構造とBDD参照の実在を確かめる。境界・責務・仮説の妥当性は人が評価する。判断は[同一性と責務の判断](plugins/domain-modeling/skills/model-domain/references/modeling.md)と`SKILL.md`にある。
 
 ## インストール
 
@@ -72,7 +72,7 @@ claude plugin update domain-modeling@domain-modeling --scope "$CLAUDE_PLUGIN_SCO
 
 ## 公開インストール単位と内包する機能
 
-利用者がインストールするのは`domain-modeling@domain-modeling`だけである。packageは`plugins/domain-modeling/`にあり、公開入口`skills/model-domain/`が`SKILL.md`、`references/modeling.md`（割り当ての判断）、`assets/templates/domain-model.md`（資料の形と、検査が読む目印）、`assets/examples/domain-model.example.md`（判断の違いを見せる見本と、そのUMLクラス図）、`scripts/`（`source.py`が業務知識資料のBDD見出しを読み、`verify.py`がクラス図の構造とBDD参照の実在を検査する）を持つ。設計候補や業務知識にない要素を通すため、検査結果は設計の妥当性を保証しない。設定ファイルは持たず、保存先は入力で受け取る。
+利用者がインストールするのは`domain-modeling@domain-modeling`だけである。packageは`plugins/domain-modeling/`にあり、公開入口`skills/model-domain/`が`SKILL.md`、`references/modeling.md`（同一性と責務の判断）、`assets/templates/domain-model.md`（資料の形と、検査が読む目印）、`assets/examples/domain-model.example.md`（判断の違いを示す見本）、`scripts/`（`source.py`が業務知識資料のBDD見出しを読み、`verify.py`が表の構造とBDD参照の実在を検査する）を持つ。設計候補や業務知識にない要素を通すため、検査結果は設計の妥当性を保証しない。設定ファイルは持たず、保存先は入力で受け取る。
 
 ## 検証
 
